@@ -77,6 +77,10 @@
         .choices label, .consent { display: flex; align-items: center; gap: 8px; font-weight: 300; margin: 0; cursor: pointer; }
         .choices input, .consent input { width: auto; accent-color: var(--accent); }
         input[type="color"] { height: 48px; padding: 4px; cursor: pointer; }
+        .actions { display: flex; gap: 12px; }
+        .actions button { flex: 1; }
+        button[type="reset"] { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+        button[type="reset"]:hover, button[type="reset"]:focus-visible { background: #f1eee6; }
     </style>
 </head>
 <body>
@@ -123,7 +127,10 @@
                 <input type="checkbox" name="consent" required>
                 ยินยอมให้เก็บข้อมูลตามแบบฟอร์มนี้
             </label>
-            <button type="submit">ส่งข้อมูล</button>
+            <div class="actions">
+                <button type="reset">รีเซ็ต</button>
+                <button type="submit">ส่งข้อมูล</button>
+            </div>
         </form>
     </main>
 </body>
