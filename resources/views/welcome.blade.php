@@ -71,6 +71,12 @@
             transition: background .15s;
         }
         button:hover, button:focus-visible { background: var(--accent-dark); outline: none; }
+        fieldset { border: 0; padding: 0; margin: 0; }
+        legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
+        .choices { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+        .choices label, .consent { display: flex; align-items: center; gap: 8px; font-weight: 300; margin: 0; cursor: pointer; }
+        .choices input, .consent input { width: auto; accent-color: var(--accent); }
+        input[type="color"] { height: 48px; padding: 4px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -80,26 +86,44 @@
 
         <form method="get" action="/">
             <div>
-                <label for="name">ชื่อ-นามสกุล</label>
-                <input id="name" name="name" type="text" placeholder="เช่น สมชาย ใจดี" required>
+                <label for="fullname">ชื่อ-นามสกุล</label>
+                <input id="fullname" name="fullname" type="text" placeholder="เช่น สมชาย ใจดี" required>
             </div>
             <div>
-                <label for="email">อีเมล</label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                <label for="birthdate">วันเดือนปีเกิด</label>
+                <input id="birthdate" name="birthdate" type="date" required>
             </div>
             <div>
-                <label for="topic">หัวข้อ</label>
-                <select id="topic" name="topic">
-                    <option>สอบถามทั่วไป</option>
-                    <option>สอบถามเรื่องงาน</option>
-                    <option>แจ้งปัญหา</option>
-                </select>
+                <label for="age">อายุ</label>
+                <input id="age" name="age" type="number" min="1" max="120" placeholder="ปี" required>
             </div>
+            <fieldset>
+                <legend>เพศ</legend>
+                <div class="choices">
+                    <label><input type="radio" name="gender" value="male" required> ชาย</label>
+                    <label><input type="radio" name="gender" value="female"> หญิง</label>
+                </div>
+            </fieldset>
             <div>
-                <label for="message">ข้อความ</label>
-                <textarea id="message" name="message" placeholder="พิมพ์คำถามของคุณ" required></textarea>
+                <label for="color">สีที่ชอบ</label>
+                <input id="color" name="color" type="color" value="#2f6f5e">
             </div>
-            <button type="submit">ส่งคำถาม</button>
+            <fieldset>
+                <legend>แนวหนังที่ชอบ (เลือกได้หลายแนว)</legend>
+                <div class="choices">
+                    <label><input type="checkbox" name="genres[]" value="action"> แอ็กชัน</label>
+                    <label><input type="checkbox" name="genres[]" value="comedy"> ตลก</label>
+                    <label><input type="checkbox" name="genres[]" value="horror"> สยองขวัญ</label>
+                    <label><input type="checkbox" name="genres[]" value="romance"> โรแมนติก</label>
+                    <label><input type="checkbox" name="genres[]" value="scifi"> ไซไฟ</label>
+                    <label><input type="checkbox" name="genres[]" value="animation"> การ์ตูน</label>
+                </div>
+            </fieldset>
+            <label class="consent">
+                <input type="checkbox" name="consent" required>
+                ยินยอมให้เก็บข้อมูลตามแบบฟอร์มนี้
+            </label>
+            <button type="submit">ส่งข้อมูล</button>
         </form>
     </main>
 </body>
