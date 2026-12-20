@@ -1,81 +1,106 @@
-@php
-    // แก้ข้อมูลโปรไฟล์ตรงนี้ที่เดียว
-    $name = 'phonlakritkaewwong';
-    $tagline = 'Learning to build for the web.';
-    $about = 'นิสิตในค่าย Software Development Training Camp (88823764) กำลังเรียน HTML, PHP และ Laravel';
-    $github = 'https://github.com/phonlakritkaewwong';
-    $skills = ['HTML', 'PHP', 'Laravel', 'Git', 'VS Code'];
-    $projects = [
-        ['CAMP-68160100', 'โปรเจกต์ Laravel ของค่าย', 'https://github.com/phonlakritkaewwong/CAMP-68160100'],
-    ];
-@endphp
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ $name }} · Profile</title>
+    <title>แบบฟอร์มสอบถาม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#08090a; --panel:#111314; --line:#23272a; --text:#e8eaea; --dim:#8b9296; --acc:#c6ff3d; }
+        :root {
+            --bg: #f4f1ea;
+            --card: #ffffff;
+            --ink: #1f2430;
+            --muted: #6b7280;
+            --line: #e3ded3;
+            --accent: #2f6f5e;
+            --accent-dark: #24574a;
+        }
         * { box-sizing: border-box; margin: 0; }
         body {
-            min-height: 100vh; background: var(--bg); color: var(--text);
-            font-family: "Segoe UI", "Noto Sans Thai", system-ui, sans-serif;
-            background-image:
-                linear-gradient(var(--line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--line) 1px, transparent 1px);
-            background-size: 48px 48px; background-position: -1px -1px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Prompt", "Segoe UI", system-ui, sans-serif;
+            font-weight: 300;
         }
-        main { max-width: 880px; margin: 0 auto; padding: 12vh 24px 80px; }
-        .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
-        .prompt { color: var(--acc); font-size: .95rem; margin-bottom: 20px; }
-        h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -.03em; word-break: break-all; }
-        h1 .caret { display: inline-block; width: .5ch; height: .9em; background: var(--acc);
-                    vertical-align: -.1em; margin-left: .1em; animation: blink 1s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-        .tag { margin-top: 18px; font-size: 1.25rem; color: var(--dim); }
-        .about { margin-top: 28px; max-width: 56ch; line-height: 1.7; }
-        h2 { margin: 56px 0 16px; font-size: .85rem; font-weight: 500; letter-spacing: .12em;
-             text-transform: uppercase; color: var(--dim); }
-        h2::before { content: "// "; color: var(--acc); }
-        .skills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
-        .skills li { padding: 8px 14px; border: 1px solid var(--line); background: var(--panel);
-                     border-radius: 4px; transition: border-color .15s, color .15s; }
-        .skills li:hover { border-color: var(--acc); color: var(--acc); }
-        .card { display: block; padding: 20px 22px; border: 1px solid var(--line); background: var(--panel);
-                border-radius: 6px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-        .card:hover, .card:focus-visible { border-color: var(--acc); transform: translateY(-2px); outline: none; }
-        .card b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
-        .card span { color: var(--dim); }
-        .cta { display: inline-block; margin-top: 36px; padding: 12px 22px; background: var(--acc); color: #0a0c00;
-               font-weight: 600; border-radius: 4px; text-decoration: none; }
-        .cta:hover, .cta:focus-visible { filter: brightness(1.1); outline: 2px solid var(--text); outline-offset: 3px; }
-        @media (prefers-reduced-motion: reduce) { h1 .caret { animation: none; } .card { transition: none; } }
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 40px 36px;
+            box-shadow: 0 12px 32px rgba(31, 36, 48, .08);
+        }
+        h1 { font-size: 1.75rem; font-weight: 600; }
+        .lead { margin-top: 6px; color: var(--muted); }
+        form { margin-top: 28px; display: grid; gap: 18px; }
+        label { display: block; font-weight: 500; margin-bottom: 6px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fbfaf7;
+            font: inherit;
+            color: inherit;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        textarea { min-height: 120px; resize: vertical; }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(47, 111, 94, .18);
+        }
+        button {
+            margin-top: 4px;
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .15s;
+        }
+        button:hover, button:focus-visible { background: var(--accent-dark); outline: none; }
     </style>
 </head>
 <body>
-<main>
-    <p class="prompt mono">~/camp $ whoami</p>
-    <h1>{{ $name }}<span class="caret" aria-hidden="true"></span></h1>
-    <p class="tag mono">{{ $tagline }}</p>
-    <p class="about">{{ $about }}</p>
+    <main class="card">
+        <h1>แบบฟอร์มสอบถาม</h1>
+        <p class="lead">กรอกข้อมูลด้านล่าง แล้วเราจะติดต่อกลับ</p>
 
-    <h2 class="mono">Skills</h2>
-    <ul class="skills mono">
-        @foreach ($skills as $skill)
-            <li>{{ $skill }}</li>
-        @endforeach
-    </ul>
-
-    <h2 class="mono">Projects</h2>
-    @foreach ($projects as [$title, $desc, $url])
-        <a class="card" href="{{ $url }}" target="_blank" rel="noopener">
-            <b class="mono">{{ $title }}</b>
-            <span>{{ $desc }}</span>
-        </a>
-    @endforeach
-
-    <a class="cta mono" href="{{ $github }}" target="_blank" rel="noopener">GitHub →</a>
-</main>
+        <form method="get" action="/">
+            <div>
+                <label for="name">ชื่อ-นามสกุล</label>
+                <input id="name" name="name" type="text" placeholder="เช่น สมชาย ใจดี" required>
+            </div>
+            <div>
+                <label for="email">อีเมล</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+                <label for="topic">หัวข้อ</label>
+                <select id="topic" name="topic">
+                    <option>สอบถามทั่วไป</option>
+                    <option>สอบถามเรื่องงาน</option>
+                    <option>แจ้งปัญหา</option>
+                </select>
+            </div>
+            <div>
+                <label for="message">ข้อความ</label>
+                <textarea id="message" name="message" placeholder="พิมพ์คำถามของคุณ" required></textarea>
+            </div>
+            <button type="submit">ส่งคำถาม</button>
+        </form>
+    </main>
 </body>
 </html>
